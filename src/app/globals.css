@@ -13,6 +13,11 @@
   --font-mono: var(--font-geist-mono);
 }
 
+body{
+  color: var(--foreground);
+  background-color: var(--background);
+}
+
 .gradient-text {
   background: linear-gradient(120deg, #7d00ff, #eb00ff);
   background-clip: text;
@@ -65,3 +70,71 @@ input:-webkit-autofill:active {
   transition: background-color 5000s ease-in-out 0s;
   background: transparent !important;
 }
+
+/* hide + style scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE & Edge */
+  scrollbar-width: thin;     /* Firefox */
+  scrollbar-color: rgba(210, 210, 210, 0.4) transparent; /* thumb | track */
+}
+
+/* Chrome, Safari, Edge */
+.no-scrollbar::-webkit-scrollbar {
+  height: 8px; /* horizontal */
+  width: 8px;  /* vertical */
+}
+
+.no-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.no-scrollbar2::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 9999px;
+}
+
+/* 🔥 optional: completely hide it */
+
+.no-scrollbar2::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar2 {
+  scrollbar-width: none;
+}
+
+
+
+
+/* infinite scroll for carousel */
+/* .marquee {
+  display: flex;
+  width: fit-content;
+  animation: marquee 10s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+} */
+
+/* .marquee {
+  animation: scroll 20s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+} */
