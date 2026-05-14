@@ -8,8 +8,8 @@ const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState("");
 
   return (
-    <nav className="w-full bg-black/60 backdrop-blur-lg absolute lg:sticky top-0 z-5 text-gray-300 px-4 py-3 shadow-lg">
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
+    <nav className="w-full bg-black/60 backdrop-blur-lg absolute lg:sticky top-0 z-50 text-gray-300 px-4 py-3 shadow-lg">
+      <div className="mx-auto flex justify-between items-center">
         {/* Logo */}
         <div className="flex items-center space-x-2">
           <div className="w-8 h-8 bg-[linear-gradient(120deg,rgba(125,0,255,1)_0%,rgba(235,0,255,1)_100%)] rounded flex items-center justify-center">
@@ -23,13 +23,13 @@ const Navbar = () => {
         {/* Desktop Links */}
         <div className="hidden lg:flex items-center font-semibold space-x-6">
           <a
-            href="#"
+            href={"/"}
             className="hover:bg-linear-to-r hover:from-[#7D00FF] hover:to-[#EB00FF] hover:bg-clip-text hover:text-transparent transition-colors duration-400"
           >
             Home
           </a>
           <a
-            href="#"
+            href={"/movie/1"}
             className="hover:bg-linear-to-r hover:from-[#7D00FF] hover:to-[#EB00FF] hover:bg-clip-text hover:text-transparent transition-colors duration-400"
           >
             Movies
