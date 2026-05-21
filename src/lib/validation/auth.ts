@@ -1,0 +1,30 @@
+import { z } from "zod";
+
+export const loginSchema = z.object({
+  email: z.email(),
+  password: z
+    .string()
+    .min(1, "Password is required")
+    .min(8, "Password must be at least 8 characters long"),
+});
+
+export const signupSchema = z
+  .object({
+    username: z.string().min(3, "Username  must be at least 3 characters"),
+    email: z.email(),
+    age: z.number().min(18, "You must be at least 18 years old"),
+    password: z
+      .string()
+      .min(1, "Password is required")
+      .min(8, "Password must be at least 8 characters long")
+      .max(20, "Password must be between 8 and 20 characters long"),
+    confirmPassword: z.string()
+      .min(1, "Please confirm your password"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
+export type LoginFormData = z.infer<typeof loginSchema>;
+export type SignupFormData = z.infer<typeof signupSchema>;
